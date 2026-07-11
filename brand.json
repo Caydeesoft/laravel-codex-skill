@@ -1,0 +1,17 @@
+{
+  "name":"Project Name",
+  "logo":"/assets/images/logo.svg",
+  "colors":{
+    "primary":"#1F5EFF",
+    "secondary":"#0E2248",
+    "accent":"#2DB5FF",
+    "success":"#16A34A",
+    "warning":"#F59E0B",
+    "danger":"#DC2626",
+    "background":"#F8FAFC",
+    "surface":"#FFFFFF",
+    "text":"#172B4D"
+  },
+  "font":"Inter",
+  "borderRadius":"12px"
+}

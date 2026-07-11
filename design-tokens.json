@@ -1,0 +1,27 @@
+{
+  "spacing": 8,
+  "radius": {
+    "source": "framework",
+    "useFrameworkVariables": true,
+    "default": "var(--bs-border-radius)",
+    "sm": "var(--bs-border-radius-sm)",
+    "lg": "var(--bs-border-radius-lg)",
+    "pill": "var(--bs-border-radius-pill)"
+  },
+  "surfaces": {
+    "useGradients": false,
+    "useShadows": false,
+    "allowNestedVisibleCards": false,
+    "cardStyle": "flat"
+  },
+  "buttons": {
+    "textVerticalAlign": "center",
+    "useGradients": false,
+    "useShadows": false,
+    "borderRadius": "var(--bs-border-radius)"
+  },
+  "borders": {
+    "followFrameworkVariables": true,
+    "customRoundedBorders": false
+  }
+}
