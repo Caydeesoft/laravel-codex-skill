@@ -172,6 +172,33 @@ For a new business module, prefer:
 Keep module names consistent across controller, service, datatable, route name,
 and view directory.
 
+When a module uses a DataTable, expose a dedicated `datatable()` controller
+action. Inject the request and the module-specific DataTable, map the incoming
+column indexes to database columns, and return the generated data as JSON:
+
+```php
+use App\Http\Datatables\ProductDatatable;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+public function datatable(
+    Request $request,
+    ProductDatatable $datatable,
+): JsonResponse {
+    $datatable->columns = [
+        1 => 'product_name',
+        3 => 'prefix',
+        4 => 'can_verify',
+    ];
+
+    return response()->json($datatable->data($request));
+}
+```
+
+Adjust the DataTable class and sortable column map for the module. Keep the
+column indexes aligned with the table rendered by the listing view, and do not
+put the listing query directly in the controller.
+
 For module Blade files, prefer a predictable structure inside
 `resources/views/modules/<module>`:
 

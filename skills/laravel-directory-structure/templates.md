@@ -41,3 +41,25 @@ Structure Review
 - New directories introduced:
 - Naming consistency checked:
 ```
+
+## Controller DataTable Method Template
+
+```php
+use App\Http\Datatables\<Module>Datatable;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+public function datatable(
+    Request $request,
+    <Module>Datatable $datatable,
+): JsonResponse {
+    $datatable->columns = [
+        1 => '<sortable_column>',
+    ];
+
+    return response()->json($datatable->data($request));
+}
+```
+
+Replace `<Module>` and `<sortable_column>`, then keep the numeric indexes in
+sync with the columns rendered by the module's listing table.
